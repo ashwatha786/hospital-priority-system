@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kangeyam Multi Speciality Hospital | Dynamic Priority Appointment System</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 glass-nav shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Hospital Logo & Branding -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('landing')">
+          <img src="/static/images/logo.png" alt="Kangeyam Multi Speciality Hospital Logo" class="w-14 h-14 object-contain rounded-xl shadow-sm">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">Kangeyam Multi Speciality Hospital</span>
+              <span class="hidden sm:inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-300">Priority OPD</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Dynamic Appointment & Emergency Priority System</p>
+          </div>
+        </div>
+
+        <!-- Real-Time Day, Date & Clock -->
+        <div class="hidden lg:flex items-center space-x-3 bg-slate-100/80 px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium">
+          <i class="fa-regular fa-clock text-emerald-600 animate-pulse"></i>
+          <span id="liveClockDisplay">Loading clock...</span>
+        </div>
+
+        <!-- Top Right Controls (Cleaned: Only Sign In & My Bookings) -->
+        <div class="flex items-center space-x-3">
+          <!-- My Bookings / Cancel Appointment Button -->
+          <button onclick="openMyAppointmentsModal()" class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl font-semibold text-sm transition text-slate-700 hover:bg-slate-100 border border-slate-200">
+            <i class="fa-solid fa-calendar-check text-emerald-600"></i>
+            <span class="hidden sm:inline">My Bookings</span>
+          </button>
+
+          <!-- Top-Right Login Button -->
+          <button onclick="openLoginModal()" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <span id="navLoginLabel">Sign In</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+    <!-- ==================== PAGE 1: LANDING & KANGEYAM HOSPITAL OVERVIEW ==================== -->
+    <section id="page-landing" class="fade-in space-y-8">
+      
+      <!-- Kangeyam Hospital Hero Banner -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center space-x-2 bg-emerald-500/20 text-emerald-300 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-emerald-400/30">
+            <img src="/static/images/logo.png" alt="Logo" class="w-4 h-4 object-contain">
+            <span>Kangeyam Multi Speciality Hospital</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Dynamic Hospital Appointment & Emergency Priority System
+          </h1>
+          <!-- 3 lines of hospital description -->
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Kangeyam Multi Speciality Hospital is a premier multi-disciplinary medical center delivering comprehensive clinical expertise, 24/7 acute emergency care, and advanced surgical specialties. Our hospital houses over 40 distinguished senior specialists across 8 departments committed to patient well-being and rapid medical response. Through our Dynamic Priority Booking System, appointments are continuously scheduled to prioritize critical clinical conditions while ensuring routine consultations proceed smoothly.
+          </p>
+
+          <!-- Single User CTA Button (Admin button removed as requested) -->
+          <div class="pt-3">
+            <button onclick="navigateTo('patient-step1')" class="px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-extrabold text-base shadow-xl shadow-emerald-950/50 flex items-center space-x-3 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-calendar-plus text-lg"></i>
+              <span>Book Priority Appointment</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="absolute right-0 bottom-0 opacity-15 pointer-events-none translate-x-10 translate-y-10">
+          <img src="/static/images/logo.png" alt="Watermark" class="w-96 h-96 object-contain">
+        </div>
+      </div>
+
+      <!-- Features Section (Rectified with clean readable descriptions, no raw LaTeX formulas) -->
+      <div class="space-y-4">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Core Features & Intelligent Capabilities</h2>
+          <p class="text-slate-500 text-sm">Our priority system accurately evaluates clinical severity to balance acute emergency needs with routine outpatient care.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+          
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-1">Dynamic Priority Engine</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Continuously evaluates clinical severity based on symptom intensity, chronicity duration scaling, and multi-factor medical risk assessment.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-1">Anti-Starvation Optimization</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Ensures balanced slot allocations so routine appointments progress steadily without indefinite delays even when urgent cases arrive.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-1">Round-Robin Allotment</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Distributes patients evenly across available department specialists with a capacity limit of 20 slots per doctor per day.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-1">Adaptive Queue Management</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Automatically rearranges consultation sequences when emergencies occur, specialists become unavailable, or patients arrive late.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 2: USER INTAKE / DETAILS FORM ==================== -->
+    <section id="page-patient-step1" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+      
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200 text-sm font-semibold text-slate-500">
+        <div class="flex items-center space-x-2 text-emerald-600 font-bold">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">1</span>
+          <span>Patient Details</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-slate-200 mx-4"></div>
+        <div class="flex items-center space-x-2 text-slate-400">
+          <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">2</span>
+          <span>Symptoms</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-slate-200 mx-4"></div>
+        <div class="flex items-center space-x-2 text-slate-400">
+          <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">3</span>
+          <span>Schedule</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Patient Registration</h2>
+          <p class="text-slate-500 text-sm">Please fill in your accurate personal details for hospital registration.</p>
+        </div>
+
+        <form id="patientDetailsForm" onsubmit="handlePatientDetailsSubmit(event)" class="space-y-5">
+          
+          <!-- Full Name -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Full Name <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                <i class="fa-regular fa-user"></i>
+              </span>
+              <input type="text" id="patientName" required placeholder="e.g. Ramesh Chandra" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- DOB with dynamic Age Calculation -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-sm font-bold text-slate-700">Date of Birth <span class="text-rose-500">*</span></label>
+                <span id="calculatedAgeBadge" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Age: 30 yrs</span>
+              </div>
+              <input type="date" id="patientDob" required onchange="calculateAgeFromDob()" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+            </div>
+
+            <!-- Gender (3 Types) -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">Gender <span class="text-rose-500">*</span></label>
+              <select id="patientGender" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Blood Group (All types) -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">Blood Group <span class="text-rose-500">*</span></label>
+              <select id="patientBloodGroup" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="Bombay Blood Group">Bombay Blood Group</option>
+              </select>
+            </div>
+
+            <!-- Contact Number (+91) -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1">Contact Number <span class="text-rose-500">*</span></label>
+              <div class="relative flex">
+                <span class="inline-flex items-center px-3.5 bg-slate-100 border border-r-0 border-slate-200 rounded-l-xl text-slate-700 font-bold text-sm">
+                  +91
+                </span>
+                <input type="tel" id="patientContact" pattern="[0-9]{10}" maxlength="10" required placeholder="9845012345" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-r-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Select Speciality Dropdown -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Select Speciality <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <select id="patientSpeciality" required onchange="onSpecialityChanged()" class="w-full px-4 py-3.5 bg-emerald-50/50 border-2 border-emerald-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold text-base">
+                <option value="General Medicine">General Medicine</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Gynecology">Gynecology</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="ENT">ENT</option>
+              </select>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Specialized symptom options and doctors will adapt to your chosen clinical department.</p>
+          </div>
+
+          <!-- Prebook Priority Appointment Button -->
+          <div class="pt-4">
+            <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg rounded-xl shadow-lg shadow-emerald-200 transition flex items-center justify-center space-x-2">
+              <span>Prebook Priority Appointment</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 3: SYMPTOM SELECTION ==================== -->
+    <section id="page-patient-step2" class="hidden fade-in max-w-4xl mx-auto space-y-6">
+      
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200 text-sm font-semibold text-slate-500">
+        <div class="flex items-center space-x-2 text-emerald-600 font-bold cursor-pointer" onclick="navigateTo('patient-step1')">
+          <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+          <span>Patient Details</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-emerald-600 mx-4"></div>
+        <div class="flex items-center space-x-2 text-emerald-600 font-bold">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">2</span>
+          <span>Symptoms</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-slate-200 mx-4"></div>
+        <div class="flex items-center space-x-2 text-slate-400">
+          <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">3</span>
+          <span>Schedule</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-8">
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Symptom Selection</h2>
+            <p class="text-slate-500 text-sm">Please select at least one symptom to help us assess your appointment urgency.</p>
+          </div>
+          <div class="bg-slate-100 px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="selectedSpecBadge">Speciality: Cardiology</span>
+          </div>
+        </div>
+
+        <!-- 4 Common Symptoms (Clean layout, NO severity scores or numbers shown) -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-700 uppercase tracking-wider flex items-center space-x-2">
+            <i class="fa-solid fa-person text-emerald-600"></i>
+            <span>Common Symptoms (Whole Body)</span>
+          </h3>
+          <div id="commonSymptomsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Rendered dynamically without scores -->
+          </div>
+        </div>
+
+        <!-- 16 Speciality-Specific Symptoms (Clean layout, NO severity scores or numbers shown) -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-700 uppercase tracking-wider flex items-center space-x-2">
+            <i class="fa-solid fa-stethoscope text-emerald-600"></i>
+            <span id="specSymptomsHeading">Specialized Symptoms</span>
+          </h3>
+          <div id="specialitySymptomsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Rendered dynamically without scores -->
+          </div>
+        </div>
+
+        <!-- Other Symptom, Note Box & Duration Days -->
+        <div class="border-t border-slate-200 pt-6 space-y-4">
+          
+          <!-- Other Symptom blank -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Other Symptoms (Optional)</label>
+            <input type="text" id="otherSymptomInput" placeholder="Specify any additional symptom not listed above..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-sm">
+          </div>
+
+          <!-- Note Box -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Note: Description of pain / health issues</label>
+            <textarea id="patientNote" rows="3" placeholder="Describe the pain severity, exact location, triggers, or any ongoing medications..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-sm"></textarea>
+          </div>
+
+          <!-- Number of Days Input Box (Duration) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <label class="block text-sm font-extrabold text-slate-900">Number of Days Suffering / Symptom Duration <span class="text-rose-500">*</span></label>
+              <p class="text-xs text-slate-500">How long have you been experiencing these symptoms?</p>
+            </div>
+            <div class="flex items-center space-x-2">
+              <input type="number" id="durationDaysInput" min="1" max="365" value="1" required class="w-24 px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-center text-slate-900 text-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <span class="text-sm font-bold text-slate-700">Days</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" onclick="navigateTo('patient-step1')" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition flex items-center space-x-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" onclick="handleSymptomsContinue()" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base rounded-xl shadow-lg shadow-emerald-200 transition flex items-center space-x-2">
+            <span>Continue to Schedule</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 4: SCHEDULE APPOINTMENT ==================== -->
+    <section id="page-patient-step3" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+      
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200 text-sm font-semibold text-slate-500">
+        <div class="flex items-center space-x-2 text-emerald-600 font-bold cursor-pointer" onclick="navigateTo('patient-step1')">
+          <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+          <span>Patient Details</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-emerald-600 mx-4"></div>
+        <div class="flex items-center space-x-2 text-emerald-600 font-bold cursor-pointer" onclick="navigateTo('patient-step2')">
+          <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+          <span>Symptoms</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-emerald-600 mx-4"></div>
+        <div class="flex items-center space-x-2 text-emerald-600 font-bold">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">3</span>
+          <span>Schedule</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Schedule Appointment Slot</h2>
+          <p class="text-slate-500 text-sm">Select your preferred date for appointment booking.</p>
+        </div>
+
+        <!-- Dynamic Timing Notice -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center space-x-2 text-blue-900 font-bold">
+            <i class="fa-solid fa-clock-rotate-left text-blue-600"></i>
+            <span>Automated Dynamic Slot Timing Notice</span>
+          </div>
+          <p class="text-blue-800 text-sm leading-relaxed">
+            Specific consultation timings are not pre-selected manually. Instead, timings will be <strong>automatically scheduled and organized</strong> based on department doctor availability and clinical triage.
+          </p>
+        </div>
+
+        <!-- Date Selection: strictly 2nd and 3rd day from current day -->
+        <div class="space-y-3">
+          <label class="block text-sm font-extrabold text-slate-700">
+            Available Appointment Date (Select 2nd or 3rd Day from Today) <span class="text-rose-500">*</span>
+          </label>
+          
+          <div id="dateRadioContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Injected dynamically with 2nd and 3rd day options -->
+          </div>
+        </div>
+
+        <!-- Booking Summary Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Booking Review</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <span class="text-xs text-slate-400 block">Patient Name</span>
+              <span id="summaryPatientName" class="font-bold text-slate-800">--</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 block">Age & Gender</span>
+              <span id="summaryAgeGender" class="font-bold text-slate-800">--</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 block">Department</span>
+              <span id="summarySpeciality" class="font-bold text-emerald-700">--</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 block">Symptoms Count</span>
+              <span id="summarySymptomCount" class="font-bold text-slate-800">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Appointment Green Button -->
+        <div class="pt-4 flex items-center justify-between">
+          <button type="button" onclick="navigateTo('patient-step2')" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition flex items-center space-x-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </button>
+          
+          <button type="button" id="finalBookAppointmentBtn" onclick="submitFinalBooking()" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg rounded-xl shadow-xl shadow-emerald-200 transition flex items-center space-x-3 transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Book Appointment</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 5: BOOKING CONFIRMATION (SINGLE-PAGE PRINT SLIP) ==================== -->
+    <section id="page-patient-step4" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+      
+      <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-emerald-300 shadow-xl shadow-emerald-50 text-center space-y-6 print-card">
+        
+        <!-- Header with Kangeyam Logo for screen and print -->
+        <div class="flex items-center justify-center space-x-3 pb-4 border-b border-slate-200">
+          <img src="/static/images/logo.png" alt="Kangeyam Hospital Logo" class="w-16 h-16 object-contain">
+          <div class="text-left">
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Kangeyam Multi Speciality Hospital</h2>
+            <p class="text-xs text-slate-500 font-medium">Outpatient Consultation Pass & Appointment Slip</p>
+          </div>
+        </div>
+
+        <!-- Green Success Celebration Banner (Screen only) -->
+        <div class="no-print space-y-2">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto border-4 border-emerald-200">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-300">
+            Appointment Confirmed
+          </span>
+          <h3 class="text-2xl font-extrabold text-slate-900">Successfully Booked!</h3>
+          <p class="text-slate-500 text-xs max-w-md mx-auto">
+            Your appointment has been registered at Kangeyam Multi Speciality Hospital.
+          </p>
+        </div>
+
+        <!-- Doctor Details Card (Assigned Doctor) -->
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 text-left space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-emerald-200">
+            <span class="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center space-x-2">
+              <i class="fa-solid fa-user-doctor text-emerald-600"></i>
+              <span>Allotted Doctor Details</span>
+            </span>
+            <span class="bg-white text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-emerald-300" id="confOpdRoom">OPD-201</span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl font-bold flex-shrink-0 shadow-md">
+              <i class="fa-solid fa-stethoscope"></i>
+            </div>
+            <div class="space-y-0.5 flex-1">
+              <h3 id="confDoctorName" class="text-lg font-extrabold text-slate-900">Dr. Vikram Sethi</h3>
+              <p id="confDoctorDesignation" class="text-xs font-semibold text-emerald-800">Chief Interventional Cardiologist</p>
+              <div class="flex flex-wrap gap-2 pt-1 text-xs text-slate-600">
+                <span id="confDoctorStudies" class="bg-white px-2 py-0.5 rounded border border-slate-200">MBBS, MD, DM</span>
+                <span id="confDoctorExp" class="bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold text-slate-700">22 Years Exp.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appointment Details Table (No priority scores shown on user side!) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
+          <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+            <span class="text-[11px] text-slate-400 block font-medium">Appointment Token</span>
+            <span id="confAppId" class="font-mono font-bold text-slate-900 text-sm">KMH-847291</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+            <span class="text-[11px] text-slate-400 block font-medium">Appointment Date</span>
+            <span id="confAppDate" class="font-bold text-slate-900 text-sm">29 Aug 2026</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl col-span-2 sm:col-span-1">
+            <span class="text-[11px] text-slate-400 block font-medium">Department</span>
+            <span id="confSpeciality" class="font-bold text-emerald-700 text-sm">Cardiology</span>
+          </div>
+        </div>
+
+        <!-- Patient Demographics Section (Clean print view) -->
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-left grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div><span class="text-slate-400 block">Patient Name</span><span id="confPatientName" class="font-bold text-slate-900">Ramesh Chandra</span></div>
+          <div><span class="text-slate-400 block">Age & Gender</span><span id="confPatientAgeGender" class="font-bold text-slate-900">72 yrs &bull; Male</span></div>
+          <div><span class="text-slate-400 block">Blood Group</span><span id="confPatientBlood" class="font-bold text-rose-700">B+</span></div>
+          <div><span class="text-slate-400 block">Contact</span><span id="confPatientContact" class="font-bold text-slate-900">+91 9845012345</span></div>
+        </div>
+
+        <!-- Instructions for Patient -->
+        <div class="text-left text-xs text-slate-500 bg-emerald-50/40 p-3 rounded-xl border border-emerald-200 space-y-1">
+          <p class="font-bold text-emerald-950">Patient Instructions:</p>
+          <p>&bull; Please report to the hospital OPD reception 15 minutes before consultation.</p>
+          <p>&bull; Bring this printed slip or show the appointment token on your mobile device.</p>
+        </div>
+
+        <!-- Action Buttons (No-print, Queue button removed) -->
+        <div class="no-print pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="window.print()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition flex items-center space-x-2 shadow-sm">
+            <i class="fa-solid fa-print"></i>
+            <span>Print Appointment Slip</span>
+          </button>
+          <button onclick="cancelCurrentAppointment()" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm rounded-xl border border-rose-200 transition flex items-center space-x-2">
+            <i class="fa-solid fa-ban"></i>
+            <span>Cancel Appointment</span>
+          </button>
+          <button onclick="navigateTo('landing')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition flex items-center space-x-2">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div id="admin-container" class="hidden fade-in space-y-8">
+      
+      <!-- Admin Top Bar with Logout -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <div class="flex items-center space-x-3">
+          <img src="/static/images/logo.png" alt="Logo" class="w-10 h-10 object-contain">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Kangeyam Hospital Admin Console</h2>
+            <p class="text-xs text-slate-500">Live priority queue monitoring & doctor capacity matrix</p>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons: Overview, Patient Details & Doctor Details + Logout -->
+        <div class="flex items-center space-x-2">
+          <button id="adminTabOverview" onclick="switchAdminTab('overview')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+            <i class="fa-solid fa-gauge mr-1"></i> Overview
+          </button>
+          <button id="adminTabPatient" onclick="switchAdminTab('patient')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <i class="fa-solid fa-users mr-1"></i> Patient Details
+          </button>
+          <button id="adminTabDoctor" onclick="switchAdminTab('doctor')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <i class="fa-solid fa-user-doctor mr-1"></i> Doctor Details
+          </button>
+          <button onclick="adminLogout()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-xs font-bold border border-rose-200 transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ==================== ADMIN PAGE 1: OVERVIEW & SIMULATOR ==================== -->
+      <section id="admin-view-overview" class="space-y-6">
+        
+        <!-- Live Metrics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Booked Appointments</span>
+              <span id="statTotalAppointments" class="text-2xl font-extrabold text-slate-900">0</span>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Doctors Available</span>
+              <span id="statActiveDoctors" class="text-2xl font-extrabold text-slate-900">40 / 40</span>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Critical / Emergency Cases</span>
+              <span id="statEmergencyCases" class="text-2xl font-extrabold text-rose-600">0</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quick View of Top Prioritized Patients -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-slate-900 text-lg">Current Top Prioritized OPD Queue</h3>
+            <button onclick="switchAdminTab('patient')" class="text-sm font-bold text-indigo-600 hover:text-indigo-700">
+              View All Patients &rarr;
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-400 text-xs uppercase font-extrabold">
+                <tr>
+                  <th class="px-4 py-3 rounded-l-xl">Priority Rank</th>
+                  <th class="px-4 py-3">Patient Name</th>
+                  <th class="px-4 py-3">Speciality</th>
+                  <th class="px-4 py-3">Slot Time</th>
+                  <th class="px-4 py-3 rounded-r-xl">Allotted Doctor</th>
+                </tr>
+              </thead>
+              <tbody id="overviewQueueTableBody" class="divide-y divide-slate-100 font-medium">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== ADMIN PAGE 2: PATIENT APPOINTMENT DETAILS ==================== -->
+      <section id="admin-view-patient" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">Patient Appointment Details</h2>
+              <p class="text-slate-500 text-sm">Prioritised outpatient queue arranged dynamically by clinical severity.</p>
+            </div>
+            <button onclick="fetchAndRenderPatients()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition flex items-center space-x-2">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <!-- Filters Bar (Status filter removed as requested) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Filter Speciality</label>
+              <select id="adminFilterSpeciality" onchange="applyPatientFilters()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">All Specialities</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Gynecology">Gynecology</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="ENT">ENT</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Search Patient</label>
+              <input type="text" id="adminSearchPatient" placeholder="Search by name or contact..." oninput="applyPatientFilters()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+          </div>
+
+          <!-- Prioritized Patients Table (Wait hours and status removed, Late button added) -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-400 text-xs uppercase font-extrabold">
+                <tr>
+                  <th class="px-4 py-3 rounded-l-xl">Priority Rank</th>
+                  <th class="px-4 py-3">Patient Name</th>
+                  <th class="px-4 py-3">Date & Slot Time</th>
+                  <th class="px-4 py-3">Allotted Doctor</th>
+                  <th class="px-4 py-3">Clinical Risk Level</th>
+                  <th class="px-4 py-3 rounded-r-xl text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody" class="divide-y divide-slate-100 font-medium">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==================== ADMIN PAGE 3: DOCTOR DETAILS & 5-COLUMN CAPACITY MATRIX ==================== -->
+      <section id="admin-view-doctor" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">Doctor Details & Department Capacity Grid</h2>
+              <p class="text-slate-500 text-sm">5 Specialists per Department &times; 20 Slots/Day Capacity Matrix</p>
+            </div>
+            <button onclick="openAddDoctorModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition flex items-center space-x-2">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Add New Doctor</span>
+            </button>
+          </div>
+
+          <!-- Dropdowns: Select Speciality & Select Doctor -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Select Speciality</label>
+              <select id="doctorSpecialitySelect" onchange="onDoctorSpecialityChanged()" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="General Medicine">General Medicine</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Gynecology">Gynecology</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="ENT">ENT</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Select Doctor</label>
+              <select id="doctorSelect" onchange="onDoctorSelected()" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Selected Doctor Profile Card -->
+          <div id="doctorProfileCard" class="bg-gradient-to-br from-slate-50 to-indigo-50/40 border border-indigo-100 rounded-3xl p-6 space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Selected Doctor's Priority Patient Queue (Status removed as requested) -->
+          <div class="space-y-4">
+            <h3 class="font-extrabold text-slate-900 text-lg flex items-center space-x-2">
+              <i class="fa-solid fa-list-check text-indigo-600"></i>
+              <span id="selectedDoctorQueueTitle">Patients Allotted for this Doctor (Priority Sequence)</span>
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-400 text-xs uppercase font-extrabold">
+                  <tr>
+                    <th class="px-4 py-3 rounded-l-xl">Slot #</th>
+                    <th class="px-4 py-3">Slot Time</th>
+                    <th class="px-4 py-3">Patient Name</th>
+                    <th class="px-4 py-3">Clinical Risk Level</th>
+                    <th class="px-4 py-3 rounded-r-xl text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorQueueTableBody" class="divide-y divide-slate-100 font-medium">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5-Doctor Columns Capacity Matrix View -->
+          <div class="space-y-4 border-t border-slate-200 pt-8">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-lg">Department 5-Doctor Capacity Grid (20 Slots/Day)</h3>
+                <p class="text-slate-500 text-xs">Visual matrix displaying patient allocation rearranged by priority under each doctor column.</p>
+              </div>
+              <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">20 Slots / Doctor</span>
+            </div>
+
+            <div id="doctorMatrixGrid" class="matrix-grid bg-slate-50 p-4 rounded-3xl border border-slate-200 min-h-[400px]">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <div class="flex items-center space-x-2">
+        <img src="/static/images/logo.png" alt="Logo" class="w-6 h-6 object-contain">
+        <p>&copy; 2026 Kangeyam Multi Speciality Hospital. Dynamic Priority System.</p>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span>Clinical Severity Scoring</span>
+        <span>&bull;</span>
+        <span>Round-Robin Load Balancing</span>
+        <span>&bull;</span>
+        <span>20 Slots/Doctor Capacity</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: Patient Personal Details (Formula breakdown & wait hours removed) -->
+  <div id="patientDetailsModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-xl font-extrabold text-slate-900 flex items-center space-x-2">
+          <i class="fa-solid fa-id-card text-emerald-600"></i>
+          <span>Patient Clinical Profile</span>
+        </h3>
+        <button onclick="closeModal('patientDetailsModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modalPatientDetailsContent" class="space-y-4 text-sm">
+        <!-- Dynamically injected -->
+      </div>
+
+      <div class="pt-4 flex justify-end">
+        <button onclick="closeModal('patientDetailsModal')" class="px-6 py-2.5 bg-slate-800 text-white font-bold rounded-xl text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Appointment (Reassign doctor) -->
+  <div id="editAppointmentModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-xl font-extrabold text-slate-900">Edit Patient Appointment</h3>
+        <button onclick="closeModal('editAppointmentModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="editAppointmentForm" onsubmit="handleEditAppointmentSubmit(event)" class="space-y-4 text-sm">
+        <input type="hidden" id="editAppId">
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Reassign Doctor</label>
+          <select id="editAppDoctor" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div class="pt-4 flex justify-end space-x-3">
+          <button type="button" onclick="closeModal('editAppointmentModal')" class="px-4 py-2 bg-slate-100 text-slate-700 font-bold rounded-xl">Cancel</button>
+          <button type="submit" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit / Add Doctor -->
+  <div id="doctorModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 id="doctorModalTitle" class="text-xl font-extrabold text-slate-900">Doctor Profile</h3>
+        <button onclick="closeModal('doctorModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="doctorForm" onsubmit="handleDoctorFormSubmit(event)" class="space-y-4 text-sm">
+        <input type="hidden" id="doctorIdInput">
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Doctor Full Name <span class="text-rose-500">*</span></label>
+          <input type="text" id="doctorNameInput" required placeholder="e.g. Dr. Rajesh Sharma" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Speciality <span class="text-rose-500">*</span></label>
+          <select id="doctorSpecialityInput" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+            <option value="General Medicine">General Medicine</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Gynecology">Gynecology</option>
+            <option value="Ophthalmology">Ophthalmology</option>
+            <option value="ENT">ENT</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Designation <span class="text-rose-500">*</span></label>
+          <input type="text" id="doctorDesignationInput" required placeholder="e.g. Senior Consultant" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Qualifications / Studies <span class="text-rose-500">*</span></label>
+          <input type="text" id="doctorQualificationsInput" required placeholder="e.g. MBBS, MD, DM" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Experience (Years) <span class="text-rose-500">*</span></label>
+            <input type="number" id="doctorExpInput" min="1" required value="10" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">OPD Room <span class="text-rose-500">*</span></label>
+            <input type="text" id="doctorOpdInput" required value="OPD-101" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Availability Status</label>
+          <select id="doctorStatusInput" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </div>
+
+        <div class="pt-4 flex justify-end space-x-3">
+          <button type="button" onclick="closeModal('doctorModal')" class="px-4 py-2 bg-slate-100 text-slate-700 font-bold rounded-xl">Cancel</button>
+          <button type="submit" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Dedicated Admin Login (KMHadmin / password) -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div class="flex items-center space-x-2">
+          <img src="/static/images/logo.png" alt="Logo" class="w-8 h-8 object-contain">
+          <h3 class="text-xl font-extrabold text-slate-900">Admin Sign In</h3>
+        </div>
+        <button onclick="closeModal('loginModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="space-y-4 text-sm">
+        <p class="text-xs text-slate-500">Enter hospital administration credentials to access the queue and doctor management console.</p>
+
+        <div id="adminLoginError" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3 rounded-xl font-medium">
+          Invalid username or password.
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+          <input type="text" id="adminUsernameInput" required placeholder="KMHadmin" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow transition">
+          Sign In to Admin Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: My Bookings & Cancellation (Local Storage) -->
+  <div id="myAppointmentsModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-xl font-extrabold text-slate-900 flex items-center space-x-2">
+          <i class="fa-solid fa-calendar-check text-emerald-600"></i>
+          <span>My Stored Appointments</span>
+        </h3>
+        <button onclick="closeModal('myAppointmentsModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="myAppointmentsList" class="space-y-3 max-h-[400px] overflow-y-auto">
+        <!-- Rendered dynamically from localStorage -->
+      </div>
+
+      <div class="pt-4 flex justify-end">
+        <button onclick="closeModal('myAppointmentsModal')" class="px-6 py-2 bg-slate-800 text-white font-bold rounded-xl text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/symptomsData.js"></script>
+  <script src="/static/js/priorityEngine.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
